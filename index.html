@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kinematic Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Kinematic Simulation</h1>
+  <p class="sub">Engine runs entirely in-browser — no Python, no intermediate file</p>
+
+  <div id="formPanel">
+    <div class="field">
+      <label for="accelInput">Acceleration (m/s²)</label>
+      <input type="number" id="accelInput" value="2" step="any">
+    </div>
+    <div class="field">
+      <label for="timeInput">Total time (s)</label>
+      <input type="number" id="timeInput" value="10" step="any" min="0">
+    </div>
+    <div class="field">
+      <label for="dtInput">Time step dt (s)</label>
+      <input type="number" id="dtInput" value="0.5" step="any" min="0">
+    </div>
+    <button id="runBtn">Run Simulation</button>
+  </div>
+  <div id="errorMsg"></div>
+
+  <div id="layout">
+    <div class="panel" id="trackPanel">
+      <canvas id="trackCanvas" width="600" height="160"></canvas>
+      <div class="readout">
+        <div>Time <span id="tVal">–</span> s</div>
+        <div>Position <span id="posVal">–</span> m</div>
+        <div>Velocity <span id="velVal">–</span> m/s</div>
+      </div>
+    </div>
+
+    <div class="panel" id="graphPanel">
+      <canvas id="graphCanvas" width="480" height="220"></canvas>
+      <div id="placeholder">Enter parameters and click "Run Simulation"</div>
+    </div>
+  </div>
+
+  <div id="controls" style="display:none;">
+    <button id="playBtn">Pause</button>
+    <input type="range" id="scrub" min="0" value="0" step="1">
+    <div id="scrubLabel">t = 0.00 s</div>
+  </div>
+
+  <!-- Scripts: Engine loads first, then UI application logic -->
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
